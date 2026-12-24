@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Cricket Live - By Chandan Sahani</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07130f;color:#f3fff8;font-family:Arial,sans-serif}
+header{padding:16px;background:#0c2118;border-bottom:1px solid #24513b;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#20d17a}
+small{display:block;color:#a9c0b4;margin-top:4px}
+select,button{padding:11px;border-radius:10px;border:1px solid #315a43;background:#173326;color:white;font-size:15px}
+main{max-width:900px;margin:auto;padding:18px}
+.hero{padding:25px 18px;border-radius:18px;background:linear-gradient(135deg,#174b32,#10251b);border:1px solid #286344}
+h1{font-size:30px;margin:0 0 12px}.muted{color:#b6cabb;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs span{background:#142b20;border:1px solid #315a43;border-radius:20px;padding:9px 12px;font-size:13px}
+.card{background:#10231b;border:1px solid #254537;border-radius:15px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 12px;font-size:20px}
+.match{padding:12px;margin:9px 0;border-radius:10px;background:#0a1a12;border:1px solid #254537}
+.match strong{display:block;margin-bottom:7px;color:#20d17a}
+footer{text-align:center;color:#9bb5a5;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span>CS</span> CRICKET LIVE<small>By Chandan Sahani</small></div>
+ <select id="language" onchange="setLanguage(this.value)">
+  <option value="hi">🇮🇳 हिंदी</option>
+  <option value="en">English</option>
+  <option value="bn">বাংলা</option>
+  <option value="bho">भोजपुरी</option>
+ </select>
+</header>
+<main>
+ <section class="hero">
+  <h1 id="heading">🏏 लाइव क्रिकेट स्कोर</h1>
+  <p class="muted" id="tagline">हर मैच की जानकारी एक जगह।</p>
+  <button onclick="loadMatches()" id="refresh">↻ ताज़ा करें</button>
+ </section>
+ <div class="tabs">
+  <span id="tab1">🏏 लाइव मैच</span>
+  <span id="tab2">📊 स्कोरकार्ड</span>
+  <span id="tab3">🗓 मैच रिजल्ट</span>
+  <span id="tab4">🌍 चार भाषाएँ</span>
+ </div>
+ <section class="card">
+  <h2 id="liveTitle">🔴 लाइव मैच</h2>
+  <div id="live">मैच की जानकारी लोड हो रही है...</div>
+ </section>
+ <section class="card">
+  <h2 id="recentTitle">🏆 हाल के और आने वाले मैच</h2>
+  <div id="matches">मैच की जानकारी लोड हो रही है...</div>
+ </section>
+ <section class="card">
+  <h2 id="scoreTitle">📊 स्कोरकार्ड</h2>
+  <p class="muted" id="scoreText">API में उपलब्ध मैचों का डेटा यहाँ दिखेगा।</p>
+ </section>
+ <section class="card">
+  <h2 id="aboutTitle">CS Cricket Live के बारे में</h2>
+  <p class="muted" id="aboutText">क्रिकेट अपडेट और मैच की जानकारी।</p>
+  <a href="https://www.facebook.com/share/1GEWbzq34Q/" style="color:#20d17a">Facebook पर फॉलो करें</a>
+ </section>
+</main>
+<footer>© CS Cricket Live · By Chandan Sahani</footer>
+<script>
+const API="https://cs-cricket-api.chandansahani-business.workers.dev";
+const words={
+hi:["🏏 लाइव क्रिकेट स्कोर","हर मैच की जानकारी एक जगह।","↻ ताज़ा करें","🏏 लाइव मैच","📊 स्कोरकार्ड","🗓 मैच रिजल्ट","🌍 चार भाषाएँ","🔴 लाइव मैच","🏆 हाल के और आने वाले मैच","API में उपलब्ध मैचों का डेटा यहाँ दिखेगा।","CS Cricket Live के बारे में","क्रिकेट अपडेट और मैच की जानकारी।","मैच डेटा उपलब्ध नहीं है।","डेटा लोड नहीं हुआ। API कनेक्शन जाँचें।"],
+en:["🏏 Live Cricket Scores","All match information in one place.","↻ Refresh","🏏 Live Matches","📊 Scorecards","🗓 Match Results","🌍 Four Languages","🔴 Live Matches","🏆 Recent & Upcoming Matches","Available API scorecard data will appear here.","About CS Cricket Live","Cricket updates and match information.","No match data available.","Could not load data. Check API connection."],
+bn:["🏏 লাইভ ক্রিকেট স্কোর","সব ম্যাচের তথ্য এক জায়গায়।","↻ রিফ্রেশ","🏏 লাইভ ম্যাচ","📊 স্কোরকার্ড","🗓 ম্যাচের ফলাফল","🌍 চারটি ভাষা","🔴 লাইভ ম্যাচ","🏆 সাম্প্রতিক ও আসন্ন ম্যাচ","API-তে থাকা স্কোরকার্ডের তথ্য এখানে দেখা যাবে।","CS Cricket Live সম্পর্কে","ক্রিকেট আপডেট ও ম্যাচের খবর।","কোনো ম্যাচের তথ্য নেই।","তথ্য লোড হয়নি। API সংযোগ পরীক্ষা করুন।"],
+bho:["🏏 लाइव क्रिकेट स्कोर","सब मैच के जानकारी एक जगह।","↻ फेर से देखीं","🏏 लाइव मैच","📊 स्कोरकार्ड","🗓 मैच के नतीजा","🌍 चार गो भाषा","🔴 लाइव मैच","🏆 हाल के आ आवे वाला मैच","API में मौजूद स्कोरकार्ड के डेटा इहाँ देखाई।","CS Cricket Live के बारे में","क्रिकेट अपडेट आ मैच के जानकारी।","मैच के डेटा नइखे मिलल।","डेटा ना लोड भइल। API कनेक्शन जाँच लीं।"]
+};
+function setLanguage(lang){
+ const w=words[lang];
+ ["heading","tagline","refresh","tab1","tab2","tab3","tab4","liveTitle","recentTitle","scoreText","aboutTitle","aboutText"].forEach((id,i)=>document.getElementById(id).textContent=w[i]);
+ document.documentElement.lang=lang==="bho"?"hi":lang;
+}
+function getList(j){
+ if(Array.isArray(j))return j;
+ if(Array.isArray(j.matches))return j.matches;
+ if(Array.isArray(j.data))return j.data;
+ if(Array.isArray(j.data?.matches))return j.data.matches;
+ return [];
+}
+function show(items,box){
+ box.innerHTML="";
+ if(!items.length){box.textContent=words[document.getElementById("language").value][12];return;}
+ items.slice(0,10).forEach(m=>{
+  const d=document.createElement("div");d.className="match";
+  const name=m.name||m.title||m.match_name||"Cricket Match";
+  const strong=document.createElement("strong");strong.textContent=name;d.appendChild(strong);
+  [m.teams,m.team1,m.team2,m.score,m.status,m.result,m.date].filter(Boolean).forEach(v=>{
+   const p=document.createElement("div");p.textContent=typeof v==="string"?v:JSON.stringify(v);d.appendChild(p);
+  });
+  box.appendChild(d);
+ });
+}
+async function loadMatches(){
+ const lang=document.getElementById("language").value;
+ document.getElementById("matches").textContent="Loading...";
+ document.getElementById("live").textContent="Loading...";
+ try{
+  const r=await fetch(API+"/api/matches?limit=10");
+  if(!r.ok)throw Error("API "+r.status);
+  show(getList(await r.json()),document.getElementById("matches"));
+ }catch(e){document.getElementById("matches").textContent=words[lang][13];}
+ try{
+  const r=await fetch(API+"/api/live");
+  if(!r.ok)throw Error("Live unavailable");
+  show(getList(await r.json()),document.getElementById("live"));
+ }catch(e){document.getElementById("live").textContent=words[lang][13];}
+}
+setLanguage("hi");
+loadMatches();
+</script>
+</body>
+</html>
