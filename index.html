@@ -66,7 +66,7 @@ footer{text-align:center;color:#9bb5a5;padding:25px;font-size:13px}
 </main>
 <footer>© CS Cricket Live · By Chandan Sahani</footer>
 <script>
-const API="https://cs-cricket-api.chandansahani-business.workers.dev";
+const API="/api/matches";
 const words={
 hi:["🏏 लाइव क्रिकेट स्कोर","हर मैच की जानकारी एक जगह।","↻ ताज़ा करें","🏏 लाइव मैच","📊 स्कोरकार्ड","🗓 मैच रिजल्ट","🌍 चार भाषाएँ","🔴 लाइव मैच","🏆 हाल के और आने वाले मैच","API में उपलब्ध मैचों का डेटा यहाँ दिखेगा।","CS Cricket Live के बारे में","क्रिकेट अपडेट और मैच की जानकारी।","मैच डेटा उपलब्ध नहीं है।","डेटा लोड नहीं हुआ। API कनेक्शन जाँचें।"],
 en:["🏏 Live Cricket Scores","All match information in one place.","↻ Refresh","🏏 Live Matches","📊 Scorecards","🗓 Match Results","🌍 Four Languages","🔴 Live Matches","🏆 Recent & Upcoming Matches","Available API scorecard data will appear here.","About CS Cricket Live","Cricket updates and match information.","No match data available.","Could not load data. Check API connection."],
@@ -81,7 +81,7 @@ function setLanguage(lang){
 function getList(j){
  if(Array.isArray(j))return j;
  if(Array.isArray(j.matches))return j.matches;
- if(Array.isArray(j.data))return j.data;
+ if(Array.isArray(j.data))return j.dat ka;
  if(Array.isArray(j.data?.matches))return j.data.matches;
  return [];
 }
