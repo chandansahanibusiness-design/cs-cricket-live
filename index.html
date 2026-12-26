@@ -29,6 +29,48 @@ select,button{font:inherit;border:1px solid var(--line);border-radius:11px;paddi
 .empty{text-align:center;color:var(--muted);padding:22px 10px;line-height:1.5}.error{color:#ff9aa5}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:28px 12px}
 @media(min-width:650px){.scoreboard{padding:20px 24px}.score{font-size:30px}.teamName{font-size:16px}.wrap{padding:20px}}
+
+/* PREMIUM 3D SPORTS VISUAL UPGRADE */
+body{background:radial-gradient(ellipse at 50% -12%,#164d48 0,#07131b 42%,#050a11 100%);background-attachment:fixed}
+header{background:linear-gradient(100deg,#061b20ee,#102d2bee);border-bottom:1px solid #2dd99a55;box-shadow:0 8px 28px #0008}
+.brand{font-size:22px;text-shadow:0 2px 14px #22d68a66}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:225px;padding:22px;border:1px solid #53e6b477;border-radius:24px;background:linear-gradient(130deg,#0a684c 0%,#073b37 42%,#101d35 100%);box-shadow:0 18px 0 #031b19,0 25px 45px #0009,inset 0 2px 0 #ffffff35}
+.hero:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-30px;top:12px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8 0 2%,#d8e4ef 3% 7%,#8b9baa 8% 14%,#202e3b 15% 24%,#101a27 25% 50%,#050b13 70%);box-shadow:inset -15px -18px 28px #000b,0 18px 28px #0009;opacity:.82;transform:rotate(-24deg)}
+.hero:after{content:"🏏";position:absolute;right:18px;bottom:8px;font-size:94px;filter:drop-shadow(0 14px 8px #0009);transform:rotate(-18deg);opacity:.9}
+.hero h1,.hero p,.hero .actions,.hero .liveTag{position:relative;z-index:1;max-width:75%}
+.hero h1{font-size:clamp(23px,5vw,34px);text-shadow:0 3px 0 #06382c,0 8px 16px #0008}
+.liveTag{box-shadow:0 4px 0 #390e1d,0 8px 20px #0006}
+.tabs button{border-radius:14px;box-shadow:0 5px 0 #06101a,0 9px 18px #0005;transition:transform .18s,box-shadow .18s}
+.tabs button:active{transform:translateY(4px);box-shadow:0 1px 0 #06101a}
+.tabs button.active{background:linear-gradient(145deg,#18d98d,#08734d);border-color:#70ffc4;color:#03170f;box-shadow:0 5px 0 #064b37,0 10px 24px #00e68b30}
+.match{position:relative;border:1px solid #3ce0a366;border-radius:21px;background:linear-gradient(145deg,#123b35 0%,#0b2024 48%,#101b2c 100%);box-shadow:0 9px 0 #041012,0 18px 32px #0008,inset 0 1px 0 #ffffff20;transform:perspective(900px) rotateX(.5deg);transition:transform .2s,box-shadow .2s}
+.match:before{content:"";height:3px;position:absolute;left:12%;right:12%;top:0;background:linear-gradient(90deg,transparent,#2affb4,#5bbcff,transparent);filter:blur(.3px)}
+.matchTop{background:linear-gradient(90deg,#ffffff0d,#16a87912);padding:14px 16px}
+.league{font-size:13px;color:#ffe08a;text-shadow:0 1px 8px #ffc85744}
+.state{padding:7px 11px;border:1px solid #ffffff20;box-shadow:inset 0 1px 0 #ffffff35,0 3px 8px #0005}
+.state.live{background:linear-gradient(135deg,#ff3859,#95152f);box-shadow:0 0 18px #ff365944}
+.scoreboard{padding:19px 14px 15px;background:radial-gradient(ellipse at 50% 30%,#1a5946 0,#0b2524 58%,transparent 80%)}
+.scoreline{gap:10px}
+.teamBadge{width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#d5f9ec,#238b70 38%,#103c3c 75%);border:2px solid #9dffe0;box-shadow:inset 0 3px 8px #fff8,inset 0 -8px 14px #001a1a99,0 8px 0 #052b28,0 13px 20px #0008;color:#06251d;font-size:18px}
+.side img{width:58px!important;height:58px!important;border-radius:18px;padding:5px;background:linear-gradient(145deg,#fff,#91b6a8);border:2px solid #a7ffdc;box-shadow:0 7px 0 #052b28,0 12px 20px #0008}
+.teamName{font-size:15px;text-shadow:0 2px 5px #0008}
+.score{font-size:clamp(23px,6vw,32px);color:#f4fff9;text-shadow:0 2px 0 #0a4b39,0 5px 12px #000b}
+.versus{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe7a2,#a96b22);color:#271805;box-shadow:0 5px 0 #633b16,0 9px 15px #0008;font-size:12px}
+.matchMeta{font-size:12px;color:#a9c9c0}
+.matchActions button{border:1px solid #4de5ae66;background:linear-gradient(145deg,#205d48,#10342e);box-shadow:0 5px 0 #06251e,0 10px 16px #0005;font-weight:700;padding:13px}
+.matchActions button:active{transform:translateY(4px);box-shadow:0 1px 0 #06251e}
+.detail.open{padding-top:4px}
+.scoreSummary{background:linear-gradient(145deg,#163f3a,#091b25);border-color:#48d7a066;box-shadow:inset 0 1px 0 #ffffff20,0 8px 18px #0005}
+.stat{background:linear-gradient(145deg,#214e43,#102a2b);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff20,0 4px 9px #0004}
+.playerRow{background:linear-gradient(100deg,#214e43,#132b35);border-color:#55cba266;box-shadow:0 5px 0 #071a20,0 8px 14px #0005}
+.avatar{width:47px;height:47px;flex-basis:47px;border:2px solid #ffe4a1;box-shadow:0 4px 0 #633b16,0 7px 12px #0007}
+.ball{box-shadow:0 3px 0 #101c2a,0 6px 10px #0006}
+.ball.four{background:linear-gradient(145deg,#37a9ff,#07528c)}
+.ball.six{background:linear-gradient(145deg,#d58cff,#59248f)}
+.ball.wicket{background:linear-gradient(145deg,#ff6477,#8b1027)}
+.comment{background:linear-gradient(90deg,#ffffff08,transparent);padding:12px 9px;border-radius:9px;margin:4px 0}
+@media(max-width:430px){.hero{min-height:215px}.hero:before{width:150px;height:150px;right:-32px;top:45px}.hero:after{font-size:72px;right:10px}.hero h1,.hero p,.hero .actions,.hero .liveTag{max-width:78%}.scoreboard{padding-left:8px;padding-right:8px}.teamName{font-size:12px}.score{font-size:23px}}
+
 </style>
 </head>
 <body>
@@ -51,48 +93,56 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px 12px}
  </nav>
  <h2 class="sectionTitle" id="sectionTitle">🔴 लाइव मैच</h2>
  <div id="matches"><div class="empty">मैच की जानकारी लोड हो रही है…</div></div>
- <footer>© 2026 CS Cricket Live · By Chandan Sahani<br>Scores and commentary depend on available match data.</footer>
+ <footer>© 2026 CS Cricket Live · By Chandan Sahani<br>Scores and commentary depend on available match data.<br><a href="https://sportscore.com/" target="_blank" rel="noopener" style="color:#63b7ff">Powered by SportScore</a></footer>
 </div>
 <script>
-const API="/api/matches";
-let allMatches=[],tab="live";
+const MATCHES_URL="https://sportscore.com/api/widget/matches/?sport=cricket&limit=50";
+const DETAIL_URL="https://sportscore.com/api/widget/match/?sport=cricket&slug=";
+let allMatches=[],tab="live",detailCache={};
 function val(o,keys,fallback=""){for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&v!=="")return v}return fallback}
 function arr(o,keys){for(const k of keys)if(Array.isArray(o?.[k]))return o[k];return []}
+function getList(d){if(Array.isArray(d))return d;return arr(d,["matches","data","results","events"])}
 function status(m){return String(val(m,["status_text","status","state"],"")).toLowerCase()}
 function isLive(m){return status(m).includes("live")||status(m).includes("inning")||status(m).includes("progress")}
 function isUpcoming(m){return status(m).includes("not started")||status(m).includes("scheduled")||status(m).includes("upcoming")}
 function isFinished(m){return status(m).includes("finished")||status(m).includes("complete")||status(m).includes("won")}
-function getList(d){if(Array.isArray(d))return d;return arr(d,["matches","data","results","events"])}
 function score(m,side){return val(m,[side+"_score_text",side+"_score"],"—")}
 function team(m,side){return val(m,[side,side+"_name",side+"_team"],side==="home"?"Home":"Away")}
 function initials(s){return String(s||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()}
+function slugOf(m){let s=val(m,["slug","match_slug"],"");if(!s){const u=val(m,["url"],"");if(u)s=u.split("?")[0].split("/").filter(Boolean).pop()||""}return s}
+function safeImage(url){return typeof url==="string"&&/^https:\/\/[^ ]+/i.test(url)}
 function setTab(t){tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));document.getElementById("sectionTitle").textContent={live:"🔴 लाइव मैच",upcoming:"📅 आने वाले मैच",finished:"🏆 मैच नतीजे",all:"🏏 सभी मैच"}[t];render()}
-function render(){const root=document.getElementById("matches");root.innerHTML="";let list=allMatches.filter(m=>tab==="all"||(tab==="live"&&isLive(m))||(tab==="upcoming"&&isUpcoming(m))||(tab==="finished"&&isFinished(m)));if(!list.length){root.innerHTML='<div class="empty">इस श्रेणी में अभी कोई मैच उपलब्ध नहीं है।<br>ताज़ा स्कोर दबाकर फिर कोशिश करें।</div>';return}list.forEach((m,i)=>root.appendChild(makeCard(m,i)))}
-function makeCard(m,i){
+function render(){const root=document.getElementById("matches");root.innerHTML="";let list=allMatches.filter(m=>tab==="all"||(tab==="live"&&isLive(m))||(tab==="upcoming"&&isUpcoming(m))||(tab==="finished"&&isFinished(m)));if(!list.length){root.innerHTML='<div class="empty">इस श्रेणी में अभी कोई मैच उपलब्ध नहीं है।<br>ताज़ा स्कोर दबाकर फिर कोशिश करें।</div>';return}list.forEach(m=>root.appendChild(makeCard(m)))}
+function makeCard(m){
  const card=document.createElement("article");card.className="match";
- const league=document.createElement("div");league.className="matchTop";const l=document.createElement("b");l.className="league";l.textContent=val(m,["competition","league","tournament"],"CRICKET MATCH");const st=document.createElement("span");st.className="state"+(isLive(m)?" live":"");st.textContent=isLive(m)?"● LIVE":val(m,["status_text","status"],"MATCH");league.append(l,st);card.append(league);
+ const top=document.createElement("div");top.className="matchTop";const league=document.createElement("b");league.className="league";league.textContent=val(m,["competition","league","tournament"],"CRICKET MATCH");const state=document.createElement("span");state.className="state"+(isLive(m)?" live":"");state.textContent=isLive(m)?"● LIVE":val(m,["status_text","status"],"MATCH");top.append(league,state);card.append(top);
  const board=document.createElement("div");board.className="scoreboard";const line=document.createElement("div");line.className="scoreline";
- [["home",team(m,"home"),score(m,"home")],["away",team(m,"away"),score(m,"away")]].forEach((x,n)=>{const side=document.createElement("div");side.className="side";const badge=document.createElement("div");badge.className="teamBadge";badge.textContent=initials(x[1]);const name=document.createElement("div");name.className="teamName";name.textContent=x[1];const sc=document.createElement("div");sc.className="score";sc.textContent=x[2];const inn=arr(m,x[0]+"_innings")[0];const ov=document.createElement("div");ov.className="overs";ov.textContent=inn?.overs?inn.overs+" ओवर":"";side.append(badge,name,sc,ov);line.append(side);if(n===0){const vs=document.createElement("div");vs.className="versus";vs.textContent="VS";line.append(vs)}});
- board.append(line);const meta=document.createElement("div");meta.className="matchMeta";const time=document.createElement("span");time.textContent=val(m,["time","date"],"");const country=document.createElement("span");country.textContent=val(m,["country","venue"],"");meta.append(time,country);board.append(meta);card.append(board);
- const actions=document.createElement("div");actions.className="matchActions";const btn=document.createElement("button");btn.textContent="📊 स्कोरकार्ड और कमेंट्री देखें";const detail=document.createElement("div");detail.className="detail";btn.onclick=()=>{detail.classList.toggle("open");btn.textContent=detail.classList.contains("open")?"▲ विवरण छिपाएँ":"📊 स्कोरकार्ड और कमेंट्री देखें"};actions.append(btn);card.append(actions,detail);fillDetail(detail,m);return card
+ [["home",team(m,"home")],["away",team(m,"away")]].forEach((x,n)=>{const side=document.createElement("div");side.className="side";const logo=val(m,[x[0]+"_logo"],"");if(safeImage(logo)){const im=document.createElement("img");im.src=logo;im.alt=x[1];im.loading="lazy";im.style.cssText="width:48px;height:48px;object-fit:contain;margin:0 auto 7px;display:block";im.onerror=()=>{im.replaceWith(makeBadge(x[1]))};side.append(im)}else side.append(makeBadge(x[1]));const name=document.createElement("div");name.className="teamName";name.textContent=x[1];const sc=document.createElement("div");sc.className="score";sc.textContent=score(m,x[0]);side.append(name,sc);line.append(side);if(n===0){const vs=document.createElement("div");vs.className="versus";vs.textContent="VS";line.append(vs)}});
+ board.append(line);const meta=document.createElement("div");meta.className="matchMeta";const time=document.createElement("span");time.textContent=val(m,["time","date"],"");const place=document.createElement("span");place.textContent=val(m,["country","venue"],"");meta.append(time,place);board.append(meta);card.append(board);
+ const actions=document.createElement("div");actions.className="matchActions";const btn=document.createElement("button");btn.textContent="📊 खिलाड़ी और बॉल-बाय-बॉल कमेंट्री";const detail=document.createElement("div");detail.className="detail";btn.onclick=async()=>{detail.classList.toggle("open");if(detail.classList.contains("open")){btn.textContent="▲ विवरण छिपाएँ";if(!detail.dataset.loaded)await loadDetail(m,detail)}else btn.textContent="📊 खिलाड़ी और बॉल-बाय-बॉल कमेंट्री"};actions.append(btn);card.append(actions,detail);return card
 }
+function makeBadge(name){const b=document.createElement("div");b.className="teamBadge";b.textContent=initials(name);return b}
 function addPlayer(box,name,sub,fig){const row=document.createElement("div");row.className="playerRow";const av=document.createElement("div");av.className="avatar";av.textContent=initials(name);const info=document.createElement("div");info.className="pinfo";const nm=document.createElement("div");nm.className="pname";nm.textContent=name;const sm=document.createElement("div");sm.className="pmeta";sm.textContent=sub;info.append(nm,sm);const f=document.createElement("div");f.className="pfig";f.textContent=fig;row.append(av,info,f);box.append(row)}
-function fillDetail(box,m){
- const homeInn=arr(m,["home_innings"])[0]||{},awayInn=arr(m,["away_innings"])[0]||{};
- const sum=document.createElement("div");sum.className="scoreSummary";const title=document.createElement("div");title.className="summaryTitle";title.textContent="MATCH SCORECARD";sum.append(title);
- const grid=document.createElement("div");grid.className="statGrid";[[ "मैच स्थिति",val(m,["status_text","status"],"—")],["पहली टीम",score(m,"home")],["दूसरी टीम",score(m,"away")]].forEach(x=>{const s=document.createElement("div");s.className="stat";const b=document.createElement("b");b.textContent=x[1];const sm=document.createElement("small");sm.textContent=x[0];s.append(b,sm);grid.append(s)});sum.append(grid);box.append(sum);
- const bats=arr(m,["batsmen","batting","players_batting"]);const bowl=arr(m,["bowlers","bowling"]);
- const ph=document.createElement("div");ph.className="playerHead";ph.textContent="🏏 बल्लेबाज़";box.append(ph);
- if(bats.length){bats.slice(0,4).forEach(p=>addPlayer(box,val(p,["name","player_name"],"बल्लेबाज़"),"बल्लेबाज़ · "+val(p,["balls","balls_faced"],"—")+" गेंदें",val(p,["runs","score"],"—")+" रन"))}else{const p=document.createElement("div");p.className="notice";p.textContent="इस मैच के API डेटा में बल्लेबाज़ों के अलग-अलग आँकड़े अभी उपलब्ध नहीं हैं।";box.append(p)}
- const bh=document.createElement("div");bh.className="playerHead";bh.textContent="🎯 गेंदबाज़";box.append(bh);
- if(bowl.length){bowl.slice(0,3).forEach(p=>addPlayer(box,val(p,["name","player_name"],"गेंदबाज़"),"गेंदबाज़",val(p,["wickets"],"—")+" विकेट"))}else{const p=document.createElement("div");p.className="notice";p.textContent="गेंदबाज़ की अलग जानकारी इस मैच डेटा में उपलब्ध नहीं है।";box.append(p)}
- const ch=document.createElement("div");ch.className="playerHead";ch.textContent="💬 बॉल-बाय-बॉल कमेंट्री";box.append(ch);
- const commentary=arr(m,["commentary","ball_by_ball","balls","overs_commentary","incidents"]);
- if(commentary.length){const strip=document.createElement("div");strip.className="ballStrip";commentary.forEach(b=>{const r=val(b,["runs","run","score"],"•");const el=document.createElement("div");el.className="ball";el.textContent=r;if(Number(r)===4)el.classList.add("four");if(Number(r)===6)el.classList.add("six");if(String(val(b,["event","description","text"],"")).toLowerCase().includes("wicket")){el.classList.add("wicket");el.textContent="W"}strip.append(el)});box.append(strip);commentary.forEach((b,i)=>{const row=document.createElement("div");row.className="comment";const ov=document.createElement("div");ov.className="overNo";ov.textContent=val(b,["over_ball","over","ball"],String(i+1));const txt=document.createElement("div");txt.className="commentText";txt.textContent=val(b,["commentary","text","description","event"],"गेंद का अपडेट");row.append(ov,txt);box.append(row)})}
- else{const p=document.createElement("div");p.className="notice";p.textContent="इस मैच के लिए SportScore API से बॉल-बाय-बॉल कमेंट्री उपलब्ध नहीं मिली। स्कोरकार्ड के लिए भी मैच-विशेष डेटा उपलब्ध होने पर अतिरिक्त जानकारी दिखाई जाएगी।";box.append(p)}
+async function loadDetail(m,box){box.dataset.loaded="1";const slug=slugOf(m);if(!slug){showNotice(box,"इस मैच का detail slug API से नहीं मिला, इसलिए बॉल कमेंट्री नहीं खोली जा सकी।");return}box.innerHTML='<div class="notice">मैच का स्कोरकार्ड और कमेंट्री लोड हो रही है…</div>';try{let d=detailCache[slug];if(!d){const r=await fetch(DETAIL_URL+encodeURIComponent(slug),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);d=await r.json();detailCache[slug]=d}box.innerHTML="";const match=d.match||d.data?.match||d.data||d;renderDetail(match,box)}catch(e){box.innerHTML="";showNotice(box,"इस मैच की अतिरिक्त जानकारी अभी API से नहीं मिली। कुछ मैचों में ही बॉल-बाय-बॉल कमेंट्री उपलब्ध होती है।")}
 }
-async function loadMatches(){const u=document.getElementById("updated");u.textContent="स्कोर अपडेट हो रहा है…";try{const r=await fetch(API,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();allMatches=getList(d);render();u.textContent="आखिरी अपडेट: "+new Date().toLocaleTimeString()}catch(e){document.getElementById("matches").innerHTML='<div class="empty">मैच डेटा लोड नहीं हुआ। कृपया थोड़ी देर बाद फिर कोशिश करें।</div>';u.textContent="API कनेक्शन में समस्या"}}
-document.getElementById("lang").addEventListener("change",()=>{const lang=document.getElementById("lang").value;if(lang==="en")document.documentElement.lang="en";else document.documentElement.lang="hi"});
+function showNotice(box,msg){const p=document.createElement("div");p.className="notice";p.textContent=msg;box.append(p)}
+function renderDetail(m,box){
+ const scorecard=m.cricket||m.scorecard||{};const summary=document.createElement("div");summary.className="scoreSummary";const title=document.createElement("div");title.className="summaryTitle";title.textContent="MATCH SCORECARD";summary.append(title);const grid=document.createElement("div");grid.className="statGrid";
+ [[ "मैच स्थिति",val(m,["status"],"—")],["पहली टीम",val(m,["home_score"],"—")],["दूसरी टीम",val(m,["away_score"],"—")]].forEach(x=>{const s=document.createElement("div");s.className="stat";const b=document.createElement("b");b.textContent=x[1];const sm=document.createElement("small");sm.textContent=x[0];s.append(b,sm);grid.append(s)});summary.append(grid);box.append(summary);
+ const commentary=m.cricket_commentary||m.commentary||{};const innings=arr(commentary,["innings"]);let balls=[];
+ innings.forEach(inn=>arr(inn,["overs"]).forEach(over=>arr(over,["balls"]).forEach(ball=>balls.push({...ball,over:over.over,team:inn.team}))));
+ const bat=arr(m,["batsmen","batting","players_batting"]);const bowl=arr(m,["bowlers","bowling"]);
+ const ph=document.createElement("div");ph.className="playerHead";ph.textContent="🏏 बल्लेबाज़";box.append(ph);
+ if(bat.length)bat.forEach(p=>addPlayer(box,val(p,["name","player_name"],"बल्लेबाज़"),"बल्लेबाज़",val(p,["runs","score"],"—")+" रन")) ;else showNotice(box,"इस API response में बल्लेबाज़ों की अलग सूची उपलब्ध नहीं है।");
+ const bh=document.createElement("div");bh.className="playerHead";bh.textContent="🎯 गेंदबाज़";box.append(bh);
+ if(bowl.length)bowl.forEach(p=>addPlayer(box,val(p,["name","player_name"],"गेंदबाज़"),"गेंदबाज़",val(p,["wickets"],"—")+" विकेट"));else showNotice(box,"इस API response में गेंदबाज़ों की अलग सूची उपलब्ध नहीं है।");
+ const ch=document.createElement("div");ch.className="playerHead";ch.textContent="💬 बॉल-बाय-बॉल कमेंट्री";box.append(ch);
+ if(!balls.length){showNotice(box,"इस मैच के लिए SportScore ने बॉल-बाय-बॉल डेटा उपलब्ध नहीं कराया है। यह सुविधा बड़े मैचों में मिलती है, हर मैच में नहीं।");return}
+ const strip=document.createElement("div");strip.className="ballStrip";balls.forEach(b=>{const el=document.createElement("div");el.className="ball";const run=Number(val(b,["runs","run"],0));el.textContent=val(b,["symbol","result"],String(run));if(run===4)el.classList.add("four");if(run===6)el.classList.add("six");if(b.wicket||b.is_wicket) {el.classList.add("wicket");el.textContent="W"}strip.append(el)});box.append(strip);
+ balls.forEach((b,i)=>{const row=document.createElement("div");row.className="comment";const over=document.createElement("div");over.className="overNo";over.textContent=String(val(b,["over"],""))+"."+(val(b,["ball"],i+1));const txt=document.createElement("div");txt.className="commentText";txt.textContent=val(b,["commentary","text","description","event"],(val(b,["runs"],0)===4?"चौका!":val(b,["runs"],0)===6?"छक्का!":val(b,["runs"],0)+" रन"));row.append(over,txt);box.append(row)})
+}
+async function loadMatches(){const u=document.getElementById("updated");u.textContent="स्कोर अपडेट हो रहा है…";try{const r=await fetch(MATCHES_URL,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();allMatches=getList(d);render();u.textContent="आखिरी अपडेट: "+new Date().toLocaleTimeString()}catch(e){document.getElementById("matches").innerHTML='<div class="empty error">मैच डेटा लोड नहीं हुआ। थोड़ी देर बाद फिर कोशिश करें।</div>';u.textContent="API कनेक्शन में समस्या"}}
+document.getElementById("lang").addEventListener("change",()=>{document.documentElement.lang=document.getElementById("lang").value==="en"?"en":"hi"});
 loadMatches();setInterval(loadMatches,60000);
 </script>
 </body>
