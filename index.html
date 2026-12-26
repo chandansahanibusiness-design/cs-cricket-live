@@ -3,118 +3,286 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07130f">
 <title>CS Cricket Live - By Chandan Sahani</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#07130f;color:#f3fff8;font-family:Arial,sans-serif}
-header{padding:16px;background:#0c2118;border-bottom:1px solid #24513b;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{font-size:20px;font-weight:bold}.brand span{color:#20d17a}
-small{display:block;color:#a9c0b4;margin-top:4px}
-select,button{padding:11px;border-radius:10px;border:1px solid #315a43;background:#173326;color:white;font-size:15px}
-main{max-width:900px;margin:auto;padding:18px}
+header{padding:16px;background:#0c2118;border-bottom:1px solid #24513b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:bold}.brand span{color:#20d17a}
+small{display:block;color:#a9c0b4;margin-top:5px}
+select,button{padding:12px;border-radius:10px;border:1px solid #315a43;background:#173326;color:white;font-size:15px}
+button{cursor:pointer}
+main{max-width:950px;margin:auto;padding:16px}
 .hero{padding:25px 18px;border-radius:18px;background:linear-gradient(135deg,#174b32,#10251b);border:1px solid #286344}
-h1{font-size:30px;margin:0 0 12px}.muted{color:#b6cabb;line-height:1.6}
+h1{font-size:29px;margin:0 0 12px}
+.muted{color:#b6cabb;line-height:1.6}
+.refresh{background:#087c46;border:0;margin-top:8px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tabs span{background:#142b20;border:1px solid #315a43;border-radius:20px;padding:9px 12px;font-size:13px}
+.tabs button{background:#142b20;border:1px solid #315a43}
+.tabs button.active{background:#087c46;border-color:#20d17a}
 .card{background:#10231b;border:1px solid #254537;border-radius:15px;padding:16px;margin:14px 0}
 .card h2{margin:0 0 12px;font-size:20px}
-.match{padding:12px;margin:9px 0;border-radius:10px;background:#0a1a12;border:1px solid #254537}
-.match strong{display:block;margin-bottom:7px;color:#20d17a}
-footer{text-align:center;color:#9bb5a5;padding:25px;font-size:13px}
+.match{padding:14px;margin:10px 0;border-radius:12px;background:#0a1a12;border:1px solid #254537;line-height:1.7}
+.match strong{display:block;color:#20d17a;font-size:17px;margin-bottom:7px}
+.match button{margin-top:9px;background:#174b32}
+.score{font-size:18px;font-weight:bold}
+.status{color:#f6cf65}
+.error{color:#ffb3a7}
+footer{text-align:center;color:#9bb5a5;padding:25px}
+a{color:#20d17a}
 </style>
 </head>
 <body>
+
 <header>
- <div class="brand"><span>CS</span> CRICKET LIVE<small>By Chandan Sahani</small></div>
- <select id="language" onchange="setLanguage(this.value)">
-  <option value="hi">🇮🇳 हिंदी</option>
-  <option value="en">English</option>
-  <option value="bn">বাংলা</option>
-  <option value="bho">भोजपुरी</option>
- </select>
+  <div class="brand"><span>CS</span> CRICKET LIVE
+    <small>By Chandan Sahani</small>
+  </div>
+  <select id="language" onchange="changeLanguage()">
+    <option value="hi">🇮🇳 हिंदी</option>
+    <option value="en">English</option>
+    <option value="bn">বাংলা</option>
+    <option value="bho">भोजपुरी</option>
+  </select>
 </header>
+
 <main>
- <section class="hero">
+<section class="hero">
   <h1 id="heading">🏏 लाइव क्रिकेट स्कोर</h1>
-  <p class="muted" id="tagline">हर मैच की जानकारी एक जगह।</p>
-  <button onclick="loadMatches()" id="refresh">↻ ताज़ा करें</button>
- </section>
- <div class="tabs">
-  <span id="tab1">🏏 लाइव मैच</span>
-  <span id="tab2">📊 स्कोरकार्ड</span>
-  <span id="tab3">🗓 मैच रिजल्ट</span>
-  <span id="tab4">🌍 चार भाषाएँ</span>
- </div>
- <section class="card">
-  <h2 id="liveTitle">🔴 लाइव मैच</h2>
-  <div id="live">मैच की जानकारी लोड हो रही है...</div>
- </section>
- <section class="card">
-  <h2 id="recentTitle">🏆 हाल के और आने वाले मैच</h2>
-  <div id="matches">मैच की जानकारी लोड हो रही है...</div>
- </section>
- <section class="card">
-  <h2 id="scoreTitle">📊 स्कोरकार्ड</h2>
-  <p class="muted" id="scoreText">API में उपलब्ध मैचों का डेटा यहाँ दिखेगा।</p>
- </section>
- <section class="card">
+  <p class="muted" id="tagline">भारत, IPL और अंतरराष्ट्रीय क्रिकेट की जानकारी एक जगह।</p>
+  <button class="refresh" onclick="loadMatches()">↻ <span id="refreshText">ताज़ा करें</span></button>
+  <p class="muted" id="updated">मैच डेटा लोड हो रहा है...</p>
+</section>
+
+<div class="tabs">
+  <button class="active" id="btnLive" onclick="showTab('live')">🔴 लाइव मैच</button>
+  <button id="btnScore" onclick="showTab('score')">📊 स्कोरकार्ड</button>
+  <button id="btnResults" onclick="showTab('results')">🏆 मैच रिजल्ट</button>
+  <button id="btnUpcoming" onclick="showTab('upcoming')">📅 आने वाले मैच</button>
+</div>
+
+<section class="card" id="content">
+  <h2 id="sectionTitle">🔴 लाइव मैच</h2>
+  <div id="matchList">मैच की जानकारी लोड हो रही है...</div>
+</section>
+
+<section class="card">
   <h2 id="aboutTitle">CS Cricket Live के बारे में</h2>
-  <p class="muted" id="aboutText">क्रिकेट अपडेट और मैच की जानकारी।</p>
-  <a href="https://www.facebook.com/share/1GEWbzq34Q/" style="color:#20d17a">Facebook पर फॉलो करें</a>
- </section>
+  <p class="muted" id="aboutText">क्रिकेट स्कोर, मैच अपडेट और ताजा जानकारी।</p>
+  <a href="https://www.facebook.com/share/1GEWbzq34Q/" target="_blank">Facebook पर फॉलो करें</a>
+</section>
 </main>
-<footer>© CS Cricket Live · By Chandan Sahani</footer>
+
+<footer>© 2026 CS Cricket Live · By Chandan Sahani</footer>
+
 <script>
 const API="/api/matches";
-const words={
-hi:["🏏 लाइव क्रिकेट स्कोर","हर मैच की जानकारी एक जगह।","↻ ताज़ा करें","🏏 लाइव मैच","📊 स्कोरकार्ड","🗓 मैच रिजल्ट","🌍 चार भाषाएँ","🔴 लाइव मैच","🏆 हाल के और आने वाले मैच","API में उपलब्ध मैचों का डेटा यहाँ दिखेगा।","CS Cricket Live के बारे में","क्रिकेट अपडेट और मैच की जानकारी।","मैच डेटा उपलब्ध नहीं है।","डेटा लोड नहीं हुआ। API कनेक्शन जाँचें।"],
-en:["🏏 Live Cricket Scores","All match information in one place.","↻ Refresh","🏏 Live Matches","📊 Scorecards","🗓 Match Results","🌍 Four Languages","🔴 Live Matches","🏆 Recent & Upcoming Matches","Available API scorecard data will appear here.","About CS Cricket Live","Cricket updates and match information.","No match data available.","Could not load data. Check API connection."],
-bn:["🏏 লাইভ ক্রিকেট স্কোর","সব ম্যাচের তথ্য এক জায়গায়।","↻ রিফ্রেশ","🏏 লাইভ ম্যাচ","📊 স্কোরকার্ড","🗓 ম্যাচের ফলাফল","🌍 চারটি ভাষা","🔴 লাইভ ম্যাচ","🏆 সাম্প্রতিক ও আসন্ন ম্যাচ","API-তে থাকা স্কোরকার্ডের তথ্য এখানে দেখা যাবে।","CS Cricket Live সম্পর্কে","ক্রিকেট আপডেট ও ম্যাচের খবর।","কোনো ম্যাচের তথ্য নেই।","তথ্য লোড হয়নি। API সংযোগ পরীক্ষা করুন।"],
-bho:["🏏 लाइव क्रिकेट स्कोर","सब मैच के जानकारी एक जगह।","↻ फेर से देखीं","🏏 लाइव मैच","📊 स्कोरकार्ड","🗓 मैच के नतीजा","🌍 चार गो भाषा","🔴 लाइव मैच","🏆 हाल के आ आवे वाला मैच","API में मौजूद स्कोरकार्ड के डेटा इहाँ देखाई।","CS Cricket Live के बारे में","क्रिकेट अपडेट आ मैच के जानकारी।","मैच के डेटा नइखे मिलल।","डेटा ना लोड भइल। API कनेक्शन जाँच लीं।"]
-};
-function setLanguage(lang){
- const w=words[lang];
- ["heading","tagline","refresh","tab1","tab2","tab3","tab4","liveTitle","recentTitle","scoreText","aboutTitle","aboutText"].forEach((id,i)=>document.getElementById(id).textContent=w[i]);
- document.documentElement.lang=lang==="bho"?"hi":lang;
+
+const translations={
+hi:{
+heading:"🏏 लाइव क्रिकेट स्कोर",
+tagline:"भारत, IPL और अंतरराष्ट्रीय क्रिकेट की जानकारी एक जगह।",
+refresh:"ताज़ा करें",live:"🔴 लाइव मैच",score:"📊 स्कोरकार्ड",
+results:"🏆 मैच रिजल्ट",upcoming:"📅 आने वाले मैच",
+about:"CS Cricket Live के बारे में",
+aboutText:"क्रिकेट स्कोर, मैच अपडेट और ताजा जानकारी।",
+loading:"मैच की जानकारी लोड हो रही है...",
+empty:"इस श्रेणी में अभी कोई मैच उपलब्ध नहीं है।",
+error:"डेटा लोड नहीं हुआ। API कनेक्शन जाँचें।",
+updated:"आखिरी अपडेट: ",details:"विवरण देखें"
+},
+en:{
+heading:"🏏 Live Cricket Scores",
+tagline:"India, IPL and international cricket updates in one place.",
+refresh:"Refresh",live:"🔴 Live Matches",score:"📊 Scorecards",
+results:"🏆 Match Results",upcoming:"📅 Upcoming Matches",
+about:"About CS Cricket Live",
+aboutText:"Cricket scores, match updates and latest information.",
+loading:"Loading match information...",
+empty:"No matches available in this category.",
+error:"Data could not load. Check the API connection.",
+updated:"Last updated: ",details:"View details"
+},
+bn:{
+heading:"🏏 লাইভ ক্রিকেট স্কোর",
+tagline:"ভারত, IPL এবং আন্তর্জাতিক ক্রিকেটের খবর এক জায়গায়।",
+refresh:"রিফ্রেশ",live:"🔴 লাইভ ম্যাচ",score:"📊 স্কোরকার্ড",
+results:"🏆 ম্যাচের ফলাফল",upcoming:"📅 আসন্ন ম্যাচ",
+about:"CS Cricket Live সম্পর্কে",
+aboutText:"ক্রিকেট স্কোর, ম্যাচ আপডেট এবং最新 খবর।",
+loading:"ম্যাচের তথ্য লোড হচ্ছে...",
+empty:"এই বিভাগে এখন কোনো ম্যাচ নেই।",
+error:"তথ্য লোড হয়নি। API সংযোগ পরীক্ষা করুন।",
+updated:"শেষ আপডেট: ",details:"বিস্তারিত দেখুন"
+},
+bho:{
+heading:"🏏 लाइव क्रिकेट स्कोर",
+tagline:"भारत, IPL आ इंटरनेशनल क्रिकेट के जानकारी एक जगह।",
+refresh:"फेर से देखीं",live:"🔴 लाइव मैच",score:"📊 स्कोरकार्ड",
+results:"🏆 मैच के नतीजा",upcoming:"📅 आवे वाला मैच",
+about:"CS Cricket Live के बारे में",
+aboutText:"क्रिकेट स्कोर, मैच अपडेट आ ताजा जानकारी।",
+loading:"मैच के जानकारी लोड हो रहल बा...",
+empty:"एह श्रेणी में अभी मैच नइखे।",
+error:"डेटा लोड ना भइल। API कनेक्शन जाँचीं।",
+updated:"आखिरी अपडेट: ",details:"विवरण देखीं"
 }
-function getList(j){
- if(Array.isArray(j))return j;
- if(Array.isArray(j.matches))return j.matches;
- if(Array.isArray(j.data))return j.dat ka;
- if(Array.isArray(j.data?.matches))return j.data.matches;
+};
+
+let matches=[];
+let currentTab="live";
+
+function lang(){
+ return translations[document.getElementById("language").value]||translations.hi;
+}
+
+function changeLanguage(){
+ const t=lang();
+ document.getElementById("heading").textContent=t.heading;
+ document.getElementById("tagline").textContent=t.tagline;
+ document.getElementById("refreshText").textContent=t.refresh;
+ document.getElementById("btnLive").textContent=t.live;
+ document.getElementById("btnScore").textContent=t.score;
+ document.getElementById("btnResults").textContent=t.results;
+ document.getElementById("btnUpcoming").textContent=t.upcoming;
+ document.getElementById("aboutTitle").textContent=t.about;
+ document.getElementById("aboutText").textContent=t.aboutText;
+ document.documentElement.lang=document.getElementById("language").value==="bho"?"hi":document.getElementById("language").value;
+ showTab(currentTab);
+}
+
+function getList(data){
+ if(Array.isArray(data))return data;
+ if(Array.isArray(data.matches))return data.matches;
+ if(Array.isArray(data.data))return data.data;
+ if(Array.isArray(data.data?.matches))return data.data.matches;
+ if(Array.isArray(data.results))return data.results;
  return [];
 }
-function show(items,box){
- box.innerHTML="";
- if(!items.length){box.textContent=words[document.getElementById("language").value][12];return;}
- items.slice(0,10).forEach(m=>{
-  const d=document.createElement("div");d.className="match";
-  const name=m.name||m.title||m.match_name||"Cricket Match";
-  const strong=document.createElement("strong");strong.textContent=name;d.appendChild(strong);
-  [m.teams,m.team1,m.team2,m.score,m.status,m.result,m.date].filter(Boolean).forEach(v=>{
-   const p=document.createElement("div");p.textContent=typeof v==="string"?v:JSON.stringify(v);d.appendChild(p);
-  });
-  box.appendChild(d);
+
+function statusOf(m){
+ return String(m.status||m.state||m.match_status||m.result||"").toLowerCase();
+}
+
+function isLive(m){
+ const s=statusOf(m);
+ return s.includes("live")||s.includes("progress")||s.includes("innings")||s.includes("stumps");
+}
+
+function isFinished(m){
+ const s=statusOf(m);
+ return s.includes("complete")||s.includes("finished")||s.includes("result")||s.includes("won")||s.includes("draw")||s.includes("abandoned");
+}
+
+function isUpcoming(m){
+ const s=statusOf(m);
+ return s.includes("upcoming")||s.includes("scheduled")||s.includes("fixture")||s.includes("not started");
+}
+
+function valueText(v){
+ if(v===undefined||v===null||v==="")return "";
+ return typeof v==="object"?JSON.stringify(v):String(v);
+}
+
+function makeMatch(m,index){
+ const box=document.createElement("div");
+ box.className="match";
+
+ const title=document.createElement("strong");
+ title.textContent=m.name||m.title||m.match_name||m.match||("Cricket Match "+(index+1));
+ box.appendChild(title);
+
+ const fields=[
+ ["Teams",m.teams],
+ ["Team 1",m.team1],
+ ["Team 2",m.team2],
+ ["Score",m.score],
+ ["Status",m.status||m.state||m.match_status],
+ ["Result",m.result],
+ ["Date",m.date||m.start_date],
+ ["Venue",m.venue]
+ ];
+
+ fields.forEach(([label,value])=>{
+  const text=valueText(value);
+  if(!text)return;
+  const p=document.createElement("div");
+  p.textContent=label+": "+text;
+  if(label==="Score")p.className="score";
+  if(label==="Status")p.className="status";
+  box.appendChild(p);
  });
+
+ const extra=document.createElement("div");
+ extra.style.display="none";
+ extra.className="muted";
+ extra.textContent=JSON.stringify(m,null,2);
+ const detail=document.createElement("button");
+ detail.textContent=lang().details;
+ detail.onclick=()=>{
+  extra.style.display=extra.style.display==="none"?"block":"none";
+ };
+ box.appendChild(detail);
+ box.appendChild(extra);
+ return box;
 }
+
+function showTab(tab){
+ currentTab=tab;
+ const t=lang();
+ const names={
+ live:t.live,score:t.score,results:t.results,upcoming:t.upcoming
+ };
+ ["live","score","results","upcoming"].forEach(id=>{
+  document.getElementById(id==="live"?"btnLive":id==="score"?"btnScore":id==="results"?"btnResults":"btnUpcoming").classList.toggle("active",id===tab);
+ });
+ document.getElementById("sectionTitle").textContent=names[tab];
+ renderMatches();
+}
+
+function renderMatches(){
+ const box=document.getElementById("matchList");
+ box.innerHTML="";
+ let list=matches;
+
+ if(currentTab==="live")list=matches.filter(isLive);
+ if(currentTab==="results")list=matches.filter(isFinished);
+ if(currentTab==="upcoming")list=matches.filter(isUpcoming);
+
+ if(!list.length){
+  box.textContent=matches.length?t().empty:lang().loading;
+  return;
+ }
+ list.forEach((m,i)=>box.appendChild(makeMatch(m,i)));
+}
+
 async function loadMatches(){
- const lang=document.getElementById("language").value;
- document.getElementById("matches").textContent="Loading...";
- document.getElementById("live").textContent="Loading...";
+ const t=lang();
+ const box=document.getElementById("matchList");
+ box.textContent=t.loading;
+ document.getElementById("updated").textContent=t.loading;
+
  try{
-  const r=await fetch(API+"/api/matches?limit=10");
-  if(!r.ok)throw Error("API "+r.status);
-  show(getList(await r.json()),document.getElementById("matches"));
- }catch(e){document.getElementById("matches").textContent=words[lang][13];}
- try{
-  const r=await fetch(API+"/api/live");
-  if(!r.ok)throw Error("Live unavailable");
-  show(getList(await r.json()),document.getElementById("live"));
- }catch(e){document.getElementById("live").textContent=words[lang][13];}
+  const response=await fetch(API+"?limit=50",{cache:"no-store"});
+  if(!response.ok)throw new Error("API "+response.status);
+  const data=await response.json();
+  matches=getList(data);
+  renderMatches();
+  document.getElementById("updated").textContent=t.updated+new Date().toLocaleTimeString();
+ }catch(error){
+  box.textContent=t.error+" ("+error.message+")";
+  box.className="error";
+  document.getElementById("updated").textContent=t.error;
+ }
 }
-setLanguage("hi");
+
+function t(){return lang();}
+
+changeLanguage();
 loadMatches();
+setInterval(loadMatches,60000);
 </script>
 </body>
 </html>
